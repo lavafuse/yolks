@@ -1,0 +1,28 @@
+<clickhouse>
+    <!-- ログレベル (trace / debug / information / warning / error) -->
+    <logger>
+        <level>warning</level>
+        <console>1</console>
+    </logger>
+
+    <!-- コンテナのホスト名が解決できず 15 秒ごとに DNS エラーが出るのを防ぐ -->
+    <disable_internal_dns_cache>1</disable_internal_dns_cache>
+
+    <!-- 使わない system.* ログテーブルを無効化 -->
+    <metric_log remove="1"/>
+    <asynchronous_metric_log remove="1"/>
+    <trace_log remove="1"/>
+    <text_log remove="1"/>
+    <processors_profile_log remove="1"/>
+    <part_log remove="1"/>
+    <background_schedule_pool_log remove="1"/>
+    <query_metric_log remove="1"/>
+
+    <!-- 調査用に残すものは保持期間を付ける -->
+    <query_log>
+        <ttl>event_date + INTERVAL 7 DAY DELETE</ttl>
+    </query_log>
+    <error_log>
+        <ttl>event_date + INTERVAL 30 DAY DELETE</ttl>
+    </error_log>
+</clickhouse>

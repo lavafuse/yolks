@@ -1,0 +1,10 @@
+<clickhouse>
+    <!--
+        公式イメージは :: と 0.0.0.0 の両方で待ち受けようとし、
+        :: が IPv4 も取るため 0.0.0.0 側が毎回 Warning になる。
+        calagopus-relay は 127.0.0.1 に接続するので IPv4 のみで十分。
+        (IPv6 が無効な環境でも確実に待ち受けられるよう :: ではなく 0.0.0.0 を使う)
+    -->
+    <listen_host>0.0.0.0</listen_host>
+    <listen_try>1</listen_try>
+</clickhouse>
